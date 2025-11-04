@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer customizations */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-body text-dark-gray bg-white leading-relaxed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold text-primary-blue;
+  }
+  
+  a {
+    @apply text-primary-blue transition-colors duration-300;
+  }
+  
+  a:hover {
+    @apply text-secondary-blue;
+  }
+}
+
+/* Component layer */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent-gold text-white font-semibold rounded-lg transition-all duration-300 hover:bg-opacity-90 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-accent-gold focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-blue hover:bg-secondary-blue focus:ring-primary-blue;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-blue hover:bg-primary-blue focus:ring-secondary-blue;
+  }
+  
+  .btn-outline {
+    @apply bg-transparent border-2 border-primary-blue text-primary-blue hover:bg-primary-blue hover:text-white;
+  }
+  
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+  
+  .card-title {
+    @apply text-xl font-semibold text-primary-blue mb-4;
+  }
+  
+  /* Navigation */
+  .main-navigation {
+    @apply relative;
+  }
+  
+  .main-navigation ul {
+    @apply flex space-x-8;
+  }
+  
+  .main-navigation a {
+    @apply font-medium py-2 border-b-2 border-transparent transition-all duration-300 hover:border-primary-blue;
+  }
+  
+  .main-navigation .current-menu-item a {
+    @apply border-primary-blue;
+  }
+  
+  /* Mobile menu styles */
+  .menu-toggle {
+    @apply md:hidden flex flex-col justify-center items-center w-8 h-8 bg-transparent border-0 cursor-pointer;
+  }
+  
+  .menu-toggle span {
+    @apply block w-6 h-0.5 bg-primary-blue transition-all duration-300;
+  }
+  
+  .menu-toggle span:nth-child(2) {
+    @apply my-1;
+  }
+  
+  @media (max-width: 768px) {
+    .main-navigation ul {
+      @apply fixed top-full left-0 w-full bg-white shadow-lg flex-col space-x-0 space-y-4 p-6 transform -translate-y-full opacity-0 invisible transition-all duration-300;
+    }
+    
+    .main-navigation ul.is-open {
+      @apply translate-y-0 opacity-100 visible;
+    }
+  }
+  
+  /* Hero section */
+  .hero-section {
+    @apply relative bg-gradient-to-br from-primary-blue to-secondary-blue text-white py-20 overflow-hidden;
+  }
+  
+  .hero-section::before {
+    content: '';
+    @apply absolute top-0 right-0 w-48 h-48 bg-batik-pattern opacity-10 pointer-events-none;
+  }
+  
+  .hero-content {
+    @apply text-center max-w-4xl mx-auto animate-fade-in;
+  }
+  
+  .hero-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold mb-6 animate-slide-up;
+  }
+  
+  .hero-subtitle {
+    @apply text-lg md:text-xl mb-8 opacity-90 animate-slide-up;
+    animation-delay: 0.2s;
+  }
+  
+  /* Sections */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-center text-primary-blue mb-12;
+  }
+  
+  .services-section {
+    @apply py-20 bg-light-blue;
+  }
+  
+  .about-section {
+    @apply py-20 bg-neutral-gray;
+  }
+  
+  .blog-preview-section {
+    @apply py-20;
+  }
+  
+  .contact-cta-section {
+    @apply py-20 bg-gradient-to-r from-primary-blue to-secondary-blue text-white text-center;
+  }
+  
+  /* Forms */
+  .search-form {
+    @apply relative;
+  }
+  
+  .search-form input[type="search"] {
+    @apply w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent;
+  }
+  
+  .search-form.is-focused {
+    @apply ring-2 ring-primary-blue;
+  }
+  
+  /* Footer */
+  .site-footer {
+    @apply bg-dark-gray text-white pt-16 pb-8 relative;
+  }
+  
+  .site-footer::before {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-24 bg-tenun-pattern opacity-5 pointer-events-none;
+  }
+  
+  .footer-widgets {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8;
+  }
+  
+  .footer-bottom {
+    @apply text-center pt-8 border-t border-gray-600 text-gray-300;
+  }
+  
+  /* Header effects */
+  .site-header {
+    @apply sticky top-0 z-50 bg-white shadow-sm transition-all duration-300;
+  }
+  
+  .header-hidden {
+    @apply -translate-y-full;
+  }
+  
+  .header-scrolled {
+    @apply shadow-lg;
+  }
+  
+  /* Archive and blog styles */
+  .posts-container {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+  
+  .post-card {
+    @apply bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+  
+  .post-thumbnail img {
+    @apply w-full h-48 object-cover;
+  }
+  
+  .entry-meta {
+    @apply text-sm text-gray-600 mb-4;
+  }
+  
+  /* Error page styles */
+  .error-404 {
+    @apply text-center py-20;
+  }
+  
+  .error-404-content {
+    @apply flex flex-col items-center mb-12;
+  }
+  
+  /* Indonesian motif decorations */
+  .batik-decoration {
+    @apply absolute opacity-5 pointer-events-none;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill="%23E4A11B"><circle cx="50" cy="50" r="30"/><path d="M50 20c16.57 0 30 13.43 30 30s-13.43 30-30 30-30-13.43-30-30 13.43-30 30-30zm0 10c-11.05 0-20 8.95-20 20s8.95 20 20 20 20-8.95 20-20-8.95-20-20-20z"/></g></svg>');
+  }
+  
+  .tenun-decoration {
+    @apply absolute opacity-5 pointer-events-none;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><g fill="%23E4A11B"><rect width="60" height="6" y="27"/><rect width="6" height="60" x="27"/><rect width="30" height="3" y="13.5" x="15"/><rect width="3" height="30" x="43.5" y="15"/></g></svg>');
+  }
+}
+
+/* Utility layer */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .bg-glass {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+  }
+  
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Animation utilities */
+  .animate-delay-100 {
+    animation-delay: 0.1s;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .animate-delay-300 {
+    animation-delay: 0.3s;
+  }
+  
+  /* Indonesian cultural elements */
+  .batik-bg {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><g fill="%23E4A11B" opacity="0.05"><circle cx="30" cy="30" r="20"/><path d="M30 10c11.05 0 20 8.95 20 20s-8.95 20-20 20-20-8.95-20-20 8.95-20 20-20zm0 5c-8.28 0-15 6.72-15 15s6.72 15 15 15 15-6.72 15-15-6.72-15-15-15z"/></g></svg>');
+  }
+  
+  .tenun-bg {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><g fill="%23E4A11B" opacity="0.03"><rect width="40" height="4" y="18"/><rect width="4" height="40" x="18"/><rect width="20" height="2" y="9" x="10"/><rect width="2" height="20" x="29" y="10"/></g></svg>');
+  }
+}
+
+/* Custom CSS for WordPress classes */
+.alignwide {
+  @apply w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] max-w-none;
+}
+
+.alignfull {
+  @apply w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] max-w-none;
+}
+
+.wp-block-image {
+  @apply mb-6;
+}
+
+.wp-block-quote {
+  @apply border-l-4 border-primary-blue pl-6 italic text-lg;
+}
+
+/* Accessibility enhancements */
+.screen-reader-text {
+  @apply sr-only;
+}
+
+.skip-link {
+  @apply absolute -top-10 left-6 z-50 bg-primary-blue text-white px-4 py-2 rounded focus:top-0;
+}
+
+/* Print styles */
+@media print {
+  .site-header,
+  .site-footer,
+  .btn,
+  .social-links {
+    @apply hidden;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

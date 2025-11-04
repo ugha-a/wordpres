@@ -1,0 +1,432 @@
+/*
+ * IB Business Plugin Styles
+ * Modern responsive styles with Indonesian design elements
+ */
+
+/* Variables */
+:root {
+    --ib-primary: #0A53B3;
+    --ib-secondary: #1976D2;
+    --ib-accent: #E4A11B;
+    --ib-dark: #1a365d;
+    --ib-light: #f7fafc;
+    --ib-gray: #718096;
+    --ib-white: #ffffff;
+    --ib-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --ib-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --ib-border-radius: 8px;
+    --ib-transition: all 0.3s ease;
+}
+
+/* Services Grid */
+.ib-services-grid {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.ib-services-grid.cols-1 { grid-template-columns: 1fr; }
+.ib-services-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ib-services-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.ib-services-grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Service Card */
+.ib-service-card {
+    background: var(--ib-white);
+    border-radius: var(--ib-border-radius);
+    box-shadow: var(--ib-shadow);
+    padding: 2rem;
+    transition: var(--ib-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.ib-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ib-primary), var(--ib-accent));
+}
+
+.ib-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ib-shadow-lg);
+}
+
+.ib-service-icon {
+    font-size: 3rem;
+    color: var(--ib-primary);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.ib-service-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ib-dark);
+    margin-bottom: 1rem;
+}
+
+.ib-service-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--ib-transition);
+}
+
+.ib-service-title a:hover {
+    color: var(--ib-primary);
+}
+
+.ib-service-excerpt {
+    color: var(--ib-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.ib-service-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ib-service-price {
+    font-weight: 700;
+    color: var(--ib-accent);
+    font-size: 1.125rem;
+}
+
+.ib-service-duration {
+    color: var(--ib-gray);
+    font-size: 0.875rem;
+}
+
+.ib-service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ib-primary);
+    color: var(--ib-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--ib-border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--ib-transition);
+    margin-top: 1rem;
+}
+
+.ib-service-link:hover {
+    background: var(--ib-secondary);
+    color: var(--ib-white);
+    transform: translateX(5px);
+}
+
+/* Contact Info Styles */
+.ib-contact-info {
+    background: var(--ib-light);
+    border-radius: var(--ib-border-radius);
+    padding: 2rem;
+    margin: 1.5rem 0;
+}
+
+.ib-contact-info.style-inline {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1rem;
+}
+
+.ib-contact-info.style-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background: transparent;
+    padding: 0;
+}
+
+.ib-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ib-contact-info.style-inline .ib-contact-item {
+    margin-bottom: 0;
+}
+
+.ib-contact-info.style-cards .ib-contact-item {
+    background: var(--ib-white);
+    padding: 1.5rem;
+    border-radius: var(--ib-border-radius);
+    box-shadow: var(--ib-shadow);
+    margin-bottom: 0;
+    flex-direction: column;
+    text-align: center;
+    transition: var(--ib-transition);
+}
+
+.ib-contact-info.style-cards .ib-contact-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ib-shadow-lg);
+}
+
+.ib-contact-icon {
+    color: var(--ib-primary);
+    font-size: 1.5rem;
+    min-width: 1.5rem;
+}
+
+.ib-contact-info.style-cards .ib-contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.ib-contact-text {
+    color: var(--ib-dark);
+}
+
+.ib-contact-label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.ib-contact-value {
+    color: var(--ib-gray);
+}
+
+.ib-contact-value a {
+    color: var(--ib-primary);
+    text-decoration: none;
+}
+
+.ib-contact-value a:hover {
+    text-decoration: underline;
+}
+
+/* Widget Styles */
+.ib-services-widget .service-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ib-services-widget .service-item:last-child {
+    border-bottom: none;
+}
+
+.ib-services-widget .service-icon {
+    color: var(--ib-primary);
+    font-size: 1.25rem;
+    min-width: 1.25rem;
+}
+
+.ib-services-widget .service-title {
+    font-weight: 600;
+    margin: 0;
+}
+
+.ib-services-widget .service-title a {
+    color: var(--ib-dark);
+    text-decoration: none;
+}
+
+.ib-services-widget .service-title a:hover {
+    color: var(--ib-primary);
+}
+
+.ib-contact-widget {
+    background: var(--ib-light);
+    border-radius: var(--ib-border-radius);
+    padding: 1.5rem;
+}
+
+.ib-contact-widget .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ib-contact-widget .contact-item:last-child {
+    margin-bottom: 0;
+}
+
+.ib-contact-widget .contact-icon {
+    color: var(--ib-primary);
+    font-size: 1rem;
+    min-width: 1rem;
+}
+
+.ib-contact-widget .contact-text {
+    font-size: 0.875rem;
+    color: var(--ib-gray);
+}
+
+/* Service Categories */
+.ib-service-categories {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.ib-service-category {
+    background: var(--ib-light);
+    color: var(--ib-primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: var(--ib-transition);
+}
+
+.ib-service-category:hover {
+    background: var(--ib-primary);
+    color: var(--ib-white);
+}
+
+/* Service Features */
+.ib-service-features {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.ib-service-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ib-service-features li:last-child {
+    border-bottom: none;
+}
+
+.ib-service-features li::before {
+    content: '✓';
+    color: var(--ib-accent);
+    font-weight: bold;
+    font-size: 1.125rem;
+}
+
+/* Indonesian Motif Patterns */
+.ib-batik-pattern {
+    position: relative;
+    overflow: hidden;
+}
+
+.ib-batik-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20px 20px, var(--ib-primary) 2px, transparent 2px),
+        radial-gradient(circle at 60px 60px, var(--ib-accent) 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ib-services-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem;
+    }
+    
+    .ib-service-card {
+        padding: 1.5rem;
+    }
+    
+    .ib-contact-info.style-inline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .ib-contact-info.style-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .ib-service-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ib-service-card {
+        padding: 1rem;
+    }
+    
+    .ib-service-icon {
+        font-size: 2.5rem;
+    }
+    
+    .ib-service-title {
+        font-size: 1.25rem;
+    }
+    
+    .ib-contact-info {
+        padding: 1rem;
+    }
+}
+
+/* Animation Classes */
+.ib-fade-in {
+    animation: ibFadeIn 0.6s ease-out;
+}
+
+.ib-slide-up {
+    animation: ibSlideUp 0.6s ease-out;
+}
+
+@keyframes ibFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ibSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .ib-service-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .ib-service-link,
+    .ib-contact-value a {
+        color: var(--ib-dark) !important;
+        text-decoration: underline;
+    }
+}
